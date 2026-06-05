@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f4f4;
+}
+
+/* =========================
+   LAYOUT PRINCIPAL
+========================= */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 300px;
+  background: linear-gradient(180deg, #45358e 0%, #352776 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #8f83c7;
+  margin: 25px auto 15px;
+}
+
+.sidebar h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 22px 35px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.content {
+  flex: 1;
+  background: #f4f4f4;
+  padding-bottom: 40px;
+}
+
+/* TÍTULO */
+
+.content h1 {
+  margin: 35px 45px 30px;
+  font-size: 32px;
+}
+
+.content h1 span {
+  color: #45358e;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin: 0 45px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  background: #ece8fa;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #45358e;
+}
+
+.card h2 {
+  color: #45358e;
+  font-size: 28px;
+}
+
+.card p {
+  color: #666;
+  font-size: 14px;
+}
+
+/* =========================
+   TABELA
+========================= */
+
+.attendance {
+  margin: 40px 45px;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.attendance-title {
+  background: #45358e;
+  color: white;
+  text-align: center;
+  padding: 18px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 18px;
+  background: white;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+td {
+  padding: 16px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 90px;
+  }
+
+  .sidebar h2 {
+    display: none;
+  }
+
+  .menu a {
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .menu a span {
+    display: none;
+  }
+
+  .content h1 {
+    margin: 25px;
+    font-size: 26px;
+  }
+
+  .cards,
+  .attendance {
+    margin: 20px;
+  }
+}

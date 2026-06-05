@@ -1,0 +1,238 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.container-principal {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+  padding: 20px;
+}
+
+.cartao-login {
+  width: 950px;
+  max-width: 100%;
+  height: 560px;
+  display: flex;
+  border-radius: 26px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(18px);
+  animation: aparecer 0.6s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lado-esquerdo {
+  width: 50%;
+  background: #ffffff;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lado-esquerdo h2 {
+  font-size: 30px;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campo-input {
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s ease;
+}
+
+.campo-input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+}
+
+.links-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.link-esqueci-senha,
+.link-destaque {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link-esqueci-senha:hover,
+.link-destaque:hover {
+  text-decoration: underline;
+}
+
+.botao-entrar {
+  margin-top: 14px;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 12px 25px rgba(37, 99, 235, 0.25);
+}
+
+.botao-entrar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 35px rgba(37, 99, 235, 0.35);
+}
+
+.mensagem-erro {
+  color: #b91c1c;
+  font-size: 13px;
+  background: #fee2e2;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+
+.lado-direito {
+  position: relative;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  overflow: hidden;
+  color: white;
+  background: radial-gradient(
+    circle at top right,
+    rgba(37, 99, 235, 0.35),
+    rgba(15, 23, 42, 0.95)
+  );
+}
+
+.lado-direito::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+
+.conteudo-overlay {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInRight 0.6s ease;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.conteudo-overlay h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.conteudo-overlay p {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.85;
+  color: #e2e8f0;
+}
+
+
+.conteudo-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  z-index: -1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 768px) {
+  .cartao-login {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .lado-esquerdo,
+  .lado-direito {
+    width: 100%;
+    padding: 30px;
+  }
+
+  .lado-direito {
+    display: none;
+  }
+}
